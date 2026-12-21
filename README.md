@@ -11,3 +11,5 @@ The goal of this repository is to develop practical skills in infrastructure mon
 [Architecture](notes/Architecture.md)
 
 [Exporters](notes/Exporter.md)
+
+[Prometheus Metrics](notes/Metrics.md)
