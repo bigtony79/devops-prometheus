@@ -23,3 +23,5 @@ The goal of this repository is to develop practical skills in infrastructure mon
 [Grafana](notes/Grafana.md)
 
 [Limitations of Prometheus](notes/Limitations.md)
+
+[Prometheus Federation](notes/Prometheus_Federation.md)
