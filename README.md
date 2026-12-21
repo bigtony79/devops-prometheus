@@ -7,4 +7,6 @@ The goal of this repository is to develop practical skills in infrastructure mon
 ## Notes
 
 [Introduction to Monitoring with Prometheus](notes/Introduction.md)
+
 [Architecture](notes/Architecture.md)
+
