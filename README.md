@@ -17,3 +17,5 @@ The goal of this repository is to develop practical skills in infrastructure mon
 [Configuring Prometheus](notes/Configuration.md)
 
 [Alerting and Alerting Manager](notes/Alerting_Alertmanager.md)
+
+[PromQL](notes/PromQL.md)
