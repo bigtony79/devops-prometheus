@@ -3,3 +3,8 @@
 This repository documents my learning journey with Prometheus, an open-source monitoring and alerting toolkit widely used in DevOps, cloud infrastructure, and Kubernetes environments.
 
 The goal of this repository is to develop practical skills in infrastructure monitoring, metrics collection, observability, and alerting through structured learning notes, configuration examples, and hands-on projects.
+
+## Notes
+
+[Introduction to Monitoring with Prometheus](notes/Introduction.md)
+
