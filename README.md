@@ -13,3 +13,5 @@ The goal of this repository is to develop practical skills in infrastructure mon
 [Exporters](notes/Exporter.md)
 
 [Prometheus Metrics](notes/Metrics.md)
+
+[Configuring Prometheus](notes/Configuration.md)
