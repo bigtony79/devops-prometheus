@@ -147,7 +147,7 @@ These components provide the information Prometheus needs to monitor Kubernetes 
 
 Prometheus includes a built-in web interface that allows users to explore metrics, execute PromQL queries, and inspect monitoring configurations.
 
-In the previous project, we deployed Prometheus using the **kube-prometheus-stack Helm chart** in an Amazon EKS cluster.
+In the previous project [Install Prometheus](/projects/Install%20Prometheus%20Stack%20in%20Kubernetes/README.md), we deployed Prometheus using the **kube-prometheus-stack Helm chart** in an Amazon EKS cluster.
 
 The monitoring components were installed in the `monitoring` namespace.
 
