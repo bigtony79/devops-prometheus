@@ -78,17 +78,23 @@ To view pods of our shopping microservices application
     kubectl --namespace monitoring get pods -l "release=monitoring"
 ```
 
+![kubectl get pods monitoring](images/kubectl_prometheus_stack.png)
+
+
 ```
     kubectl get all -n monitoring
 ```
 
+![kubectl get all -n monitoring](images/kubectl_get_all.png)
+
+
 4. Understanding Prometheus components
 
-* 2 stateful sets
+* 2 statefulsets
  - Prometheus server
  - Alertmanager
 
-INSERT SCREENSHOT
+![prometheus statefulsets](images/prom_statefulsets.png)
 
 * 3 Deployments
  - Prometheus Operator - Created Prometheus and Alertmanager
@@ -98,17 +104,28 @@ INSERT SCREENSHOT
     - dependency of this Helm chart
     - scrapes K8s components
 
-* 3 Replica Sets
+![prometheus deployments](images/prom_deployments.png)
+
+* 3 ReplicaSets
  - Created by Deployment
+
+![prometheus replicaset](images/prom_replicasets.png)
 
 * 1 DaemonSet
  - Node Exporter DaemonSet - DaemonSet runs on every Worker node
  - Connects to the Server - Translates Worker Node metrics to Prometheus metrics such as CPU usage, load on server etc.
 
+![prometheus daemonset](images/prom_daemonset.png)
+
 * Pods
  - From Deployments and Stateful sets
 
+![prometheus pods](images/prom_pods.png)
+
 * Services
+
+![prometheus services](images/prom_services.png)
+
 
 * ConfigMaps
  - To view configmaps of the Prometheus stack:
@@ -116,13 +133,18 @@ INSERT SCREENSHOT
     ```
         kubectl get configmap -n monitoring
     ```
+
  - Configurations for different parts 
  - Managed by operator 
  - How to connect to default metrics.  
 
+![prometheus configmap](images/prom_configmap.png)
+
 * Secrets
  - Used for Grafana, Prometheus and Alert Manager
  - Certificates, Username & Passwords
+
+![prometheus secrets](images/prom_secrets.png)
 
 * CRDs - Custom Resource Definitions
  - extension of Kubernetes API
@@ -130,6 +152,8 @@ INSERT SCREENSHOT
  ```
     kubectl get crd -n monitoring
  ```
+
+![prometheus crds](images/prom_crds.png)
 
 In summary , we have deployed the monitoring stack where both worker nodes and Kubernetes components are monitored. 
 
@@ -139,8 +163,8 @@ In summary , we have deployed the monitoring stack where both worker nodes and K
     
     ```
         kubectl get statefulset -n monitoring
-        kubectl describe statefulset <prometheus statefulset> -n monitoring > prom.yaml
-        kubectl describe statefulset <alert statefulset> -n monitoring > alert.yaml    
+        kubectl describe statefulset prometheus-monitoring-kube-prometheus-prometheus -n monitoring > prom.yaml
+        kubectl describe statefulset alertmanager-monitoring-kube-prometheus-alertmanager -n monitoring > alert.yaml    
     ```
 * Operator
     
