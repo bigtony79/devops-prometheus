@@ -235,6 +235,8 @@ The Targets page displays:
 - Scrape duration.
 - Scrape errors.
 
+![Visualization 1](/images/visualization_2.png)
+
 ### Understanding Target Health
 
 Prometheus reports the status of each monitoring target.
