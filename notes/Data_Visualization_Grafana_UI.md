@@ -91,7 +91,7 @@ The monitoring workflow is:
 
 ## 3. Accessing the Grafana Web Interface
 
-Since Grafana was deployed using the kube-prometheus-stack Helm chart, it runs as a Kubernetes service in the `monitoring` namespace.
+Since Grafana was deployed using the kube-prometheus-stack Helm chart [Install Prometheus Stack project](/projects/Install%20Prometheus%20Stack%20in%20Kubernetes/README.md), it runs as a Kubernetes service in the `monitoring` namespace.
 
 ### Step 1: Verify Grafana Is Running
 
