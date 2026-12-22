@@ -529,65 +529,7 @@ Complete observability may also require logs and distributed traces.
 
 ---
 
-## 11. Practical Exercise: Exploring Kubernetes Metrics
-
-### Objective
-
-Explore the metrics collected by Prometheus from the Amazon EKS cluster deployed in the previous project.
-
-### Exercise 1: Verify Monitoring Targets
-
-1. Access the Prometheus web interface.
-2. Navigate to the Targets page.
-3. Review the available monitoring jobs.
-4. Identify targets reporting an UP status.
-5. Investigate any targets reporting DOWN.
-
-**Expected Learning:** Understand how Prometheus identifies monitoring targets and reports scrape health.
-
-### Exercise 2: Monitor Worker Node CPU Utilization
-
-Execute:
-
-`100 * (1 - avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])))`
-
-Switch to the graph view and observe CPU utilization over time.
-
-**Expected Learning:** Understand how PromQL calculates CPU utilization using counter metrics.
-
-### Exercise 3: Monitor Available Memory
-
-Execute:
-
-`node_memory_MemAvailable_bytes`
-
-Observe available memory across Kubernetes worker nodes.
-
-**Expected Learning:** Understand how infrastructure metrics can help identify resource constraints.
-
-### Exercise 4: Monitor Kubernetes Pods
-
-Execute:
-
-`kube_pod_info`
-
-Review the labels associated with the returned metrics.
-
-**Expected Learning:** Understand how kube-state-metrics exposes Kubernetes object information.
-
-### Exercise 5: Investigate Container Restarts
-
-Execute:
-
-`increase(kube_pod_container_status_restarts_total[1h]) > 0`
-
-This identifies container time series that recorded restarts during the previous hour.
-
-**Expected Learning:** Understand how historical metrics help identify potentially unstable workloads.
-
----
-
-## 12. Key Concepts to Remember
+## 11. Key Concepts to Remember
 
 | Concept | Description |
 |---|---|
@@ -607,24 +549,7 @@ This identifies container time series that recorded restarts during the previous
 
 ---
 
-## 13. Learning Outcomes
-
-After completing this module, I will be able to:
-
-1. Define meaningful monitoring objectives for infrastructure and applications.
-2. Identify the metrics needed to monitor Kubernetes cluster health.
-3. Access the Prometheus web interface using Kubernetes port forwarding.
-4. Navigate Prometheus monitoring targets and configurations.
-5. Explain the relationship between Prometheus jobs and instances.
-6. Execute basic PromQL queries to retrieve monitoring data.
-7. Visualize CPU, memory, and Kubernetes metrics.
-8. Identify unavailable monitoring targets and investigate anomalies.
-9. Understand how the Prometheus Operator manages monitoring configuration.
-10. Explain why Grafana is commonly used alongside Prometheus for advanced visualization.
-
----
-
-## 14. Summary
+## 12. Summary
 
 Prometheus provides a built-in web interface for exploring, querying, and visualizing infrastructure and application metrics.
 
