@@ -28,4 +28,4 @@ The goal of this repository is to develop practical skills in infrastructure mon
 
 [Data Visualization using Prometheus Web UI](notes/Data_Visualization_Prometheus_UI.md)
 
-[Introduction to Grafana](notes/Introduction_Grafana.md)
+[Data Visualization using Grafana](notes/Data_Visualization_Grafana_UI.md)
