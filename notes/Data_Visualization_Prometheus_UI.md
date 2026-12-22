@@ -199,6 +199,8 @@ The Prometheus interface allows you to:
 
 **Important:** Port forwarding makes the service accessible from the machine running `kubectl`. If you execute the command on a remote server, `127.0.0.1` refers to that server rather than your local workstation.
 
+![Visualization 1](/images/visualization_1.png)
+
 ---
 
 ## 5. Understanding Prometheus Monitoring Targets
