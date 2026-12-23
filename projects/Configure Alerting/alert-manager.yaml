@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1beta1 # AlertRule
+kind: AlertmanagerConfig # This is a custom resource definition (CRD) provided by the Prometheus Operator. It allows you to define alerting configurations for Alertmanager.
+metadata:
+  name: host-rules-alert-config # The name of the AlertmanagerConfig resource. It should be unique within the namespace.
+  namespace: monitoring
+spec:
+  receivers:
+  - name: 'email' # The name of the receiver.
+    emailConfigs:
+    - to: 'tonyjacob79+devops@gmail.com' # The email address where the alerts will be sent.
+      from: 'tonyjacob79+devops@gmail.com' # The email address from which the alerts will be sent.
+      smarthost: 'smtp.gmail.com:587' # The SMTP server and port used to send the email alerts. 
+      authUsername: 'tonyjacob79@gmail.com'
+      authPassword:
+        name: alertmanager-email-secret # The name of the Kubernetes secret that contains the password for the email account.
+        key: password # The key within the secret that contains the password.
+
+
+
