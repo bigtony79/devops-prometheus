@@ -69,3 +69,20 @@ Open a web browser to access ```http://127.0.0.1:8080```
 
 
 ### 7. Configure Alertmanager
+
+explain the alert-manager file config
+
+### 8. Apply the secret for email
+
+Replace the password value with the base64 encoded value of your password. Please make sure not to commit the updated file in GitHub!
+
+```
+    kubectl apply -f email-secret.yaml
+```
+
+### 9. Apply the alert-manager configuration deployment
+
+```
+    kubectl apply -f alert-manager.yaml
+```
+
