@@ -190,7 +190,7 @@ kubectl apply -f alert-manager.yaml
 
 ![alert manager deployed](images/alertmanager_1.png)
 
-![alert manager deployed](images/alertmanager_2.png)
+![alert manager deployed](images/alert-manager-2.png)
 
 Verify the resource was accepted and selected by Alertmanager. For example, if the file defines an `AlertmanagerConfig`:
 
