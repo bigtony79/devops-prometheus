@@ -1,0 +1,35 @@
+apiVersion: monitoring.coreos.com/v1 # AlertRule
+kind: PrometheusRule #This is a custom resource definition (CRD) provided by the Prometheus Operator. It allows you to define alerting and recording rules for Prometheus.
+metadata:
+  name: host-alerts # The name of the PrometheusRule resource. It should be unique within the namespace.
+  namespace: monitoring # The namespace where the PrometheusRule resource will be created. In this case, it's set to "monitoring".
+  labels:
+    app: kube-prometheus-stack # A label that can be used to identify the PrometheusRule resource. It's set to "kube-prometheus-stack" in this case.
+    release: monitoring # Another label that can be used to identify the PrometheusRule resource. It's set to "monitoring" in this case.    
+spec: 
+  groups:
+  - name: host-alerts # The name of the alerting rule group. It can be any descriptive name.
+    rules:
+    - alert: HostHighCPUUsage # The name of the alert. This is what will be displayed in the alerting system when the alert is triggered.
+      expr: avg_over_time(node_cpu_seconds_total{mode!="idle"}[2m]) / avg_over_time(node_cpu_seconds_total[2m]) > 0.5
+      for: 2m
+      labels:
+        severity: warning
+        namespace: monitoring
+      annotations:
+        summary: "High CPU usage detected on {{ $labels.instance }}"
+        description: "The CPU usage on host {{ $labels.instance }} has exceeded 50% for more than 2 minutes."
+    - alert: KubernetesPodCrashLooping # The name of the alert. This is what will be displayed in the alerting system when the alert is triggered.
+      expr: kube_pod_container_status_restarts_total > 5
+      for: 0m
+      labels:
+        severity: critical
+        namespace: monitoring
+      annotations:
+        summary: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} is crashing frequently \n Value: {{ $value }}"
+        description: "The pod {{ $labels.pod }} in namespace {{ $labels.namespace }} has restarted more than 5 times"
+
+
+
+
+
