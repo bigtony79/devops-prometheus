@@ -1,0 +1,92 @@
+global:
+  resolve_timeout: 5m
+  http_config:
+    follow_redirects: true
+    enable_http2: true
+  smtp_hello: localhost
+  smtp_require_tls: true
+  smtp_tls_config:
+    insecure_skip_verify: false
+  slack_app_url: https://slack.com/api/chat.postMessage
+  pagerduty_url: https://events.pagerduty.com/v2/enqueue
+  opsgenie_api_url: https://api.opsgenie.com/
+  wechat_api_url: https://qyapi.weixin.qq.com/cgi-bin/
+  victorops_api_url: https://alert.victorops.com/integrations/generic/20131114/alert/
+  telegram_api_url: https://api.telegram.org
+  webex_api_url: https://webexapis.com/v1/messages
+  rocketchat_api_url: https://open.rocket.chat/
+route:
+  receiver: "null"
+  group_by:
+  - namespace
+  continue: false
+  routes:
+  - receiver: monitoring/host-rules-alert-config/email
+    matchers:
+    - namespace="monitoring"
+    continue: true
+    routes:
+    - matchers:
+      - alertname="HostHighCPUUsage"
+      continue: false
+    - matchers:
+      - alertname="KubernetesPodCrashLooping"
+      continue: false
+      repeat_interval: 10m
+    repeat_interval: 30m
+  - receiver: "null"
+    matchers:
+    - alertname="Watchdog"
+    continue: false
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 12h
+inhibit_rules:
+- source_matchers:
+  - severity="critical"
+  target_matchers:
+  - severity=~"warning|info"
+  equal:
+  - namespace
+  - alertname
+- source_matchers:
+  - severity="warning"
+  target_matchers:
+  - severity="info"
+  equal:
+  - namespace
+  - alertname
+- source_matchers:
+  - alertname="InfoInhibitor"
+  target_matchers:
+  - severity="info"
+  equal:
+  - namespace
+- target_matchers:
+  - alertname="InfoInhibitor"
+receivers:
+- name: "null"
+  labels:
+    name: "null"
+- name: monitoring/host-rules-alert-config/email
+  labels:
+    name: monitoring/host-rules-alert-config/email
+  email_configs:
+  - send_resolved: false
+    to: devops-alerts-f4ba0ce2@inbound-mailtrap.io
+    from: devops-alerts-f4ba0ce2@inbound-mailtrap.io
+    hello: localhost
+    smarthost: sandbox.smtp.mailtrap.io:25
+    auth_username: 3dcd2e54c90c77
+    auth_password: <secret>
+    auth_identity: 3dcd2e54c90c77
+    headers:
+      From: devops-alerts-f4ba0ce2@inbound-mailtrap.io
+      Subject: '{{ template "email.default.subject" . }}'
+      To: devops-alerts-f4ba0ce2@inbound-mailtrap.io
+    html: '{{ template "email.default.html" . }}'
+    require_tls: true
+    tls_config:
+      insecure_skip_verify: false
+templates:
+- /etc/alertmanager/config/*.tmpl
