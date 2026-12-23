@@ -6,7 +6,7 @@ metadata:
 spec:
   route:
     receiver: 'email' # The default receiver for alerts that do not match any specific route. In this case, it is set to 'email'.
-    repeat_interval: 30m # The interval at which repeated alerts will be sent. In this case, it is set to 30 minutes.
+    repeatInterval: 30m # The interval at which repeated alerts will be sent. In this case, it is set to 30 minutes.
     routes:
     - matchers:
       - name: alertname 
@@ -15,7 +15,7 @@ spec:
     - matchers:
       - name: alertname
         value: KubernetesPodCrashLooping # This matcher filters alerts based on the alert name. In this case, it matches alerts with the name "KubernetesPodCrashLooping".
-      repeat_interval: 10m # The interval at which repeated alerts will be sent for this specific route. In this case, it is set to 10 minutes.
+      repeatInterval: 10m # The interval at which repeated alerts will be sent for this specific route. In this case, it is set to 10 minutes.
 
   receivers:
   - name: 'email' # The name of the receiver.
