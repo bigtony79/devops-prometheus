@@ -86,3 +86,11 @@ Replace the password value with the base64 encoded value of your password. Pleas
     kubectl apply -f alert-manager.yaml
 ```
 
+![alert manager deployed](images/alertmanager_1.png)
+![alert manager deployed](images/alertmanager_2.png)
+                                                    
+### 10. You should see alert emails arrive in your inbox
+
+
+                                                    
+                                                    
