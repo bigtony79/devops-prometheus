@@ -91,6 +91,14 @@ Replace the password value with the base64 encoded value of your password. Pleas
                                                     
 ### 10. You should see alert emails arrive in your inbox
 
+![emails](images/emails-1.png)
+
+If you run into problems , you can inspect the logs of the alertmanager pod:
+
+```
+    kubectl logs alertmanager-monitoring-kube-prometheus-alertmanager-0 -n monitoring -c alertmanager
+```
+
 
                                                     
                                                     
