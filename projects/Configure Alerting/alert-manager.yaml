@@ -1,4 +1,4 @@
-apiVersion: monitoring.coreos.com/v1beta1 # AlertRule
+apiVersion: monitoring.coreos.com/v1alpha1 # AlertRule
 kind: AlertmanagerConfig # This is a custom resource definition (CRD) provided by the Prometheus Operator. It allows you to define alerting configurations for Alertmanager.
 metadata:
   name: host-rules-alert-config # The name of the AlertmanagerConfig resource. It should be unique within the namespace.
