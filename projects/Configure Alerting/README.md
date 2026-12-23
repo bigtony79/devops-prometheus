@@ -24,6 +24,15 @@ Explanation of alert-rules.yaml file
 ```
     kubectl apply -f alert-rules.yaml
 ```
+![Applied custom Rules](images/alert_rules_1.png)
+
+```
+    kubectl get PrometheusRule -n monitoring
+```
+
+![Applied custom Rules](images/alert_rules_2.png)
+
+### 
 
 
 

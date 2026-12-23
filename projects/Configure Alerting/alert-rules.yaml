@@ -11,7 +11,7 @@ spec:
   - name: host-alerts # The name of the alerting rule group. It can be any descriptive name.
     rules:
     - alert: HostHighCPUUsage # The name of the alert. This is what will be displayed in the alerting system when the alert is triggered.
-      expr: avg_over_time(node_cpu_seconds_total{mode!="idle"}[2m]) / avg_over_time(node_cpu_seconds_total[2m]) > 0.5
+      expr: 100 - (avg by(instance) (rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100) > 50
       for: 2m
       labels:
         severity: warning
