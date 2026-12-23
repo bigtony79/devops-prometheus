@@ -128,17 +128,49 @@ Compare the affected node and time range in Grafana. Check whether the alert pro
 
 ### Step 7: Configure Alertmanager for email notifications
 
-Prepare `alert-manager.yaml` for the **Alertmanager custom resource configuration supported by your installed Prometheus Operator**, typically an `AlertmanagerConfig` resource, or configure the Helm chart's Alertmanager values. The exact schema depends on the installed CRD version.
+The supplied `alert-manager.yaml` defines an **`AlertmanagerConfig`** custom resource, which the Prometheus Operator can merge into Alertmanager's active configuration when its selectors 
+and namespace rules allow it. For consistency with Step 9, save or copy the reviewed configuration as `alert-manager.yaml` before applying it.
 
-The configuration should define:
 
-- **Route:** Which alerts should be sent to which receiver, optionally filtering by `severity` or other labels.
-- **Receiver:** The email recipient(s) and notification integration.
-- **SMTP settings:** Mail host and port, sender address, authentication username, and TLS requirements.
-- **Credentials:** A reference to the Kubernetes Secret rather than a password embedded in the manifest.
-- **Grouping and repeat behavior:** How notifications are combined and when they are resent.
+#### Explanation of `alert-manager.yaml`
 
-> The contents of `alert-manager.yaml` were not attached, so its field names, Secret references, and compatibility cannot be validated here. Also confirm that the Alertmanager custom resource selects your `AlertmanagerConfig` using its namespace and label selectors; creating the object alone may not activate it.
+
+| Field | Value in this project | Purpose |
+| --- | --- | --- |
+| `apiVersion` | `monitoring.coreos.com/v1alpha1` | API version for the AlertmanagerConfig CRD; verify compatibility with your installed Operator. |
+| `kind` | `AlertmanagerConfig` | Defines alert routing and receiver configuration. |
+| `metadata.name` | `host-rules-alert-config` | Kubernetes resource name. |
+| `metadata.namespace` | `monitoring` | Namespace containing the configuration. |
+| `spec.route.receiver` | `email` | Default notification receiver. |
+| `spec.route.repeatInterval` | `30m` | Default repeat interval for continuing alerts, subject to grouping and routing behavior. |
+| First child route | `alertname = HostHighCPUUsage` | Matches the high-CPU alert and inherits the default receiver and repeat interval. |
+| Second child route | `alertname = KubernetesPodCrashLooping` | Matches the container-restart alert; overrides the repeat interval to `10m`. |
+| `spec.receivers[0].name` | `email` | Named receiver referenced by the routes. |
+| `emailConfigs.to` | `devops-alerts-f4ba0ce2@inbound-mailtrap.io` | Mailtrap inbox destination. |
+| `emailConfigs.from` | `devops-alerts-f4ba0ce2@inbound-mailtrap.io` | Sender address. |
+| `emailConfigs.smarthost` | `sandbox.smtp.mailtrap.io:2525` | Mailtrap SMTP host and port. |
+| `emailConfigs.authUsername` | `3dcd2e54c90c77` | SMTP authentication username. |
+| `emailConfigs.authIdentity` | `3dcd2e54c90c77` | SMTP authentication identity. |
+| `emailConfigs.authPassword` | Secret `alertmanager-email-secret`, key `password` | Reads the SMTP password from a Kubernetes Secret instead of embedding it in the configuration. |
+
+
+**How routing works:** When Prometheus fires `HostHighCPUUsage` or `KubernetesPodCrashLooping`, Alertmanager evaluates the child routes and sends matching alerts through the `email` 
+receiver. Alerts that do not match either child route also use the default `email` receiver. The repeat intervals control repeat notifications for unresolved alerts, not the initial 
+notification delay; grouping settings and `groupWait` can affect the first email.
+
+**Mailtrap note:** The configured SMTP host is Mailtrap's sandbox endpoint, so messages are intended for test capture rather than ordinary production inbox delivery. Review the credentials 
+and addresses before reusing this configuration elsewhere.
+
+**Operator selection and compatibility:** Confirm that the installed Alertmanager custom resource selects this `AlertmanagerConfig` through its `alertmanagerConfigSelector` and 
+`alertmanagerConfigNamespaceSelector` settings. Depending on the Operator's matcher strategy, namespace scoping may also affect which alerts the routes match. Validate the schema with your 
+installed CRD before applying it; an accepted resource does not necessarily mean it has been loaded into the active Alertmanager configuration.
+
+```bash
+kubectl get alertmanager -n monitoring -o yaml
+kubectl get crd alertmanagerconfigs.monitoring.coreos.com
+```
+
+Do not publish SMTP passwords or real production credentials in the repository. The username and Mailtrap destination above are shown to document the supplied lab configuration.
 
 ### Step 8: Create or apply the email credential Secret
 
@@ -193,7 +225,7 @@ The pod name may differ in another Helm release; use `kubectl get pods -n monito
 
 ## Learning Outcomes
 
-By completing this project, I will be able to:
+By completing this project, you will be able to:
 
 - Define and deploy custom Prometheus alerting rules with the `PrometheusRule` CRD.
 - Explain PromQL alert expressions, `for` durations, severity labels, and notification annotations.
