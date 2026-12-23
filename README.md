@@ -29,3 +29,7 @@ The goal of this repository is to develop practical skills in infrastructure mon
 [Data Visualization using Prometheus Web UI](notes/Data_Visualization_Prometheus_UI.md)
 
 [Data Visualization using Grafana](notes/Data_Visualization_Grafana_UI.md)
+
+## Projects
+
+[Install Prometheus Stack with Kubernetes](projects/Install%20Prometheus%20Stack%20in%20Kubernetes/)
