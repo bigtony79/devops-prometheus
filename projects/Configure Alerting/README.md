@@ -58,10 +58,6 @@ Its main elements are:
 - **`labels`** attach `severity` and `namespace` values to alerts for routing and filtering.
 - **`annotations`** supply human-readable summaries and descriptions. Templates such as `{{ $labels.instance }}`, `{{ $labels.pod }}`, and `{{ $value }}` are resolved from the firing alert.
 
-**Important detail:** The `namespace: monitoring` label on an alert does not restrict the Kubernetes namespaces queried by its PromQL expression. In the restart alert, it may also overwrite the original `namespace` label in the resulting alert, making the notification misleading. Remove that custom alert label or rename it (for example, `team: monitoring`) if you want to preserve the affected pod's namespace.
-
-Keep the manifest in version control only after reviewing these semantics; no credentials belong in this file.
-
 ### Step 2: Apply the custom alert rules
 
 ```bash
