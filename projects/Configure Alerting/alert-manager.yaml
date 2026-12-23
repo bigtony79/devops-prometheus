@@ -22,7 +22,7 @@ spec:
     emailConfigs:
     - to: 'devops-alerts-f4ba0ce2@inbound-mailtrap.io' # The email address where the alerts will be sent.
       from: 'devops-alerts-f4ba0ce2@inbound-mailtrap.io' # The email address from which the alerts will be sent.
-      smarthost: 'sandbox.smtp.mailtrap.io:25' # The SMTP server and port used to send the email alerts.
+      smarthost: 'sandbox.smtp.mailtrap.io:2525' # The SMTP server and port used to send the email alerts.
       authUsername: '3dcd2e54c90c77' # The username for authenticating with the SMTP server.
       authIdentity: '3dcd2e54c90c77' # The identity used for authentication with the SMTP server.
       authPassword:
