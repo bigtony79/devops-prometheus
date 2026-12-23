@@ -30,6 +30,10 @@ The goal of this repository is to develop practical skills in infrastructure mon
 
 [Data Visualization using Grafana](notes/Data_Visualization_Grafana_UI.md)
 
+[Deep dive on Alertmanager](notes/Alertmanager_details.md)
+
 ## Projects
 
 [Install Prometheus Stack with Kubernetes](projects/Install%20Prometheus%20Stack%20in%20Kubernetes/)
+
+[Configure Alerting](projects/Configure%20Alerting/README.md)
