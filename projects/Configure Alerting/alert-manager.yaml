@@ -5,7 +5,7 @@ metadata:
   namespace: monitoring
 spec:
   route:
-    reciever: 'email' # The default receiver for alerts that do not match any specific route. In this case, it is set to 'email'.
+    receiver: 'email' # The default receiver for alerts that do not match any specific route. In this case, it is set to 'email'.
     repeat_interval: 30m # The interval at which repeated alerts will be sent. In this case, it is set to 30 minutes.
     routes:
     - matchers:
