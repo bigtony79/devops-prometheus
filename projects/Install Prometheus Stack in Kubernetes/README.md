@@ -249,7 +249,7 @@ Run the final command with the same cluster context and settings used at creatio
 
 ## Learning Outcomes
 
-By completing this lab, I will be able to:
+By completing this lab, you will be able to:
 
 - Provision and validate a Kubernetes cluster on Amazon EKS with `eksctl`.
 - Deploy and troubleshoot a multi-service application using Kubernetes manifests.
