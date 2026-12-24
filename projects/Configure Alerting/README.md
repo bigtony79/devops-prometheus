@@ -145,11 +145,11 @@ and namespace rules allow it. For consistency with Step 9, save or copy the revi
 | First child route | `alertname = HostHighCPUUsage` | Matches the high-CPU alert and inherits the default receiver and repeat interval. |
 | Second child route | `alertname = KubernetesPodCrashLooping` | Matches the container-restart alert; overrides the repeat interval to `10m`. |
 | `spec.receivers[0].name` | `email` | Named receiver referenced by the routes. |
-| `emailConfigs.to` | `devops-alerts-f4ba0ce2@inbound-mailtrap.io` | Mailtrap inbox destination. |
-| `emailConfigs.from` | `devops-alerts-f4ba0ce2@inbound-mailtrap.io` | Sender address. |
-| `emailConfigs.smarthost` | `sandbox.smtp.mailtrap.io:2525` | Mailtrap SMTP host and port. |
-| `emailConfigs.authUsername` | `3dcd2e54c90c77` | SMTP authentication username. |
-| `emailConfigs.authIdentity` | `3dcd2e54c90c77` | SMTP authentication identity. |
+| `emailConfigs.to` | `EMAIL_ADDRESS` | Mailtrap inbox destination. |
+| `emailConfigs.from` | `EMAIL_ADDRESS` | Sender address. |
+| `emailConfigs.smarthost` | `SMTP_HOST` | Mailtrap SMTP host and port. |
+| `emailConfigs.authUsername` | `AUTH_USER` | SMTP authentication username. |
+| `emailConfigs.authIdentity` | `AUTH_IDENTITY` | SMTP authentication identity. |
 | `emailConfigs.authPassword` | Secret `alertmanager-email-secret`, key `password` | Reads the SMTP password from a Kubernetes Secret instead of embedding it in the configuration. |
 
 
