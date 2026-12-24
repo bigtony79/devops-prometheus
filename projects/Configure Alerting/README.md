@@ -127,7 +127,7 @@ Compare the affected node and time range in Grafana. Check whether the alert pro
 
 ### Step 7: Configure Alertmanager for email notifications
 
-The supplied `alert-manager.yaml` defines an **`AlertmanagerConfig`** custom resource, which the Prometheus Operator can merge into Alertmanager's active configuration when its selectors 
+`alert-manager.yaml` defines an **`AlertmanagerConfig`** custom resource, which the Prometheus Operator can merge into Alertmanager's active configuration when its selectors 
 and namespace rules allow it. For consistency with Step 9, save or copy the reviewed configuration as `alert-manager.yaml` before applying it.
 
 
@@ -169,7 +169,7 @@ kubectl get alertmanager -n monitoring -o yaml
 kubectl get crd alertmanagerconfigs.monitoring.coreos.com
 ```
 
-Do not publish SMTP passwords or real production credentials in the repository. The username and Mailtrap destination above are shown to document the supplied lab configuration.
+Do not publish SMTP passwords or real production credentials in the repository. 
 
 ### Step 8: Create or apply the email credential Secret
 
