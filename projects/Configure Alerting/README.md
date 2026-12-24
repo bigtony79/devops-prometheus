@@ -39,7 +39,7 @@ The custom rules in this lab are:
 | `HostHighCPUUsage` | Node CPU utilization exceeds **50%**, calculated from `node_cpu_seconds_total{mode="idle"}` over **2 minutes** | `for: 2m` | `warning` |
 | `KubernetesPodCrashLooping` | `kube_pod_container_status_restarts_total > 5` | `for: 0m` | `critical` |
 
-**Interpretation:** The CPU rule must remain true for two minutes before firing. The restart rule checks a cumulative restart count and can fire as soon as the rule is evaluated; it does not necessarily mean a container is *currently* crash-looping. For a recent-restart alert, consider `increase(kube_pod_container_status_restarts_total[10m]) > 5` with an appropriate `for` duration. For pods that cannot start, monitor waiting reasons, readiness, or deployment availability instead.
+**Interpretation:** The CPU rule must remain true for two minutes before firing. The restart rule checks a cumulative restart count and can fire as soon as the rule is evaluated; it does not necessarily mean a container is *currently* crash-looping. 
 
 ## Implementation Steps
 
