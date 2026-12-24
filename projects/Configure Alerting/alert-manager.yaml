@@ -20,11 +20,11 @@ spec:
   receivers:
   - name: 'email' # The name of the receiver.
     emailConfigs:
-    - to: 'devops-alerts-f4ba0ce2@inbound-mailtrap.io' # The email address where the alerts will be sent.
-      from: 'devops-alerts-f4ba0ce2@inbound-mailtrap.io' # The email address from which the alerts will be sent.
-      smarthost: 'sandbox.smtp.mailtrap.io:2525' # The SMTP server and port used to send the email alerts.
-      authUsername: '3dcd2e54c90c77' # The username for authenticating with the SMTP server.
-      authIdentity: '3dcd2e54c90c77' # The identity used for authentication with the SMTP server.
+    - to: 'INSERT_EMAIL_ADDRESS' # The email address where the alerts will be sent.
+      from: 'INSERT_FROM_EMAIL_ADDRESS' # The email address from which the alerts will be sent.
+      smarthost: 'INSERT_SMTP_SERVER' # The SMTP server and port used to send the email alerts.
+      authUsername: 'INSERT_AUTH_USERNAME' # The username for authenticating with the SMTP server.
+      authIdentity: 'INSERT_AUTH_IDENTITY' # The identity used for authentication with the SMTP server.
       authPassword:
         name: alertmanager-email-secret # The name of the Kubernetes secret that contains the password for the email account.
         key: password # The key within the secret that contains the password.
