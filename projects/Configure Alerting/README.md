@@ -23,9 +23,8 @@ The lab focuses on detecting **high node CPU utilization** and **frequent contai
 1. A working Kubernetes cluster, such as the EKS cluster from the preceding monitoring project, and a functioning `kubectl` context.
 2. The `kube-prometheus-stack` Helm release named `monitoring` installed in the `monitoring` namespace, with Prometheus, Alertmanager, Grafana, Node Exporter, and kube-state-metrics healthy.
 3. Permissions to create `PrometheusRule`, Secret, and Alertmanager-related custom resources in `monitoring`.
-4. The supplied `alert-rules.yaml` file and the separately prepared `email-secret.yaml` and `alert-manager.yaml` files. **Only `alert-rules.yaml` was provided for review; the email and Alertmanager manifests must be checked against the installed Operator's schema before use.**
-5. An SMTP server, sender address, recipient address, and suitable credentials (for example, an app password if supported by your mail provider). Confirm network access to the SMTP endpoint.
-6. A non-production environment for the CPU stress test, with adequate node capacity and permission to create a temporary pod.
+4.  An SMTP server, sender address, recipient address, and suitable credentials (for example, an app password if supported by your mail provider). Confirm network access to the SMTP endpoint.
+5. A non-production environment for the CPU stress test, with adequate node capacity and permission to create a temporary pod.
 
 > **Security:** Never commit SMTP passwords, decoded Secrets, or live credentials to GitHub. Base64 encoding is not encryption. Prefer a secret manager or a securely managed Kubernetes Secret.
 
@@ -224,8 +223,6 @@ kubectl logs alertmanager-monitoring-kube-prometheus-alertmanager-0 -n monitorin
 The pod name may differ in another Helm release; use `kubectl get pods -n monitoring` to find the current name.
 
 ## Learning Outcomes
-
-By completing this project, you will be able to:
 
 - Define and deploy custom Prometheus alerting rules with the `PrometheusRule` CRD.
 - Explain PromQL alert expressions, `for` durations, severity labels, and notification annotations.
