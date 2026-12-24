@@ -45,7 +45,7 @@ The custom rules in this lab are:
 
 ### Step 1: Create and understand `alert-rules.yaml`
 
-The provided file defines a Kubernetes **`PrometheusRule`** custom resource (`apiVersion: monitoring.coreos.com/v1`), which the Prometheus Operator uses to configure alerting and recording rules.
+This file defines a Kubernetes **`PrometheusRule`** custom resource (`apiVersion: monitoring.coreos.com/v1`), which the Prometheus Operator uses to configure alerting and recording rules.
 
 Its main elements are:
 
